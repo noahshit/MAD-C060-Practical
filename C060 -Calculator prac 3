@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/number1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="First number"
+        android:padding="15dp"
+        android:textSize="20sp"
+        />
+
+    <EditText
+        android:id="@+id/number2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Second number"
+        android:padding="15dp"
+        android:textSize="20sp"
+        />
+
+    <TextView
+        android:id="@+id/result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Result: "
+        android:textSize="25sp"
+        android:padding="18dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/addButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="+"
+            android:textSize="25sp"
+            android:layout_margin="4dp" />
+
+        <Button
+            android:id="@+id/subButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="-"
+            android:textSize="25sp"
+            android:layout_margin="4dp" />
+
+        <Button
+            android:id="@+id/mulButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="*"
+            android:textSize="25sp"
+            android:layout_margin="4dp" />
+
+        <Button
+            android:id="@+id/divButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="/"
+            android:textSize="25sp"
+            android:layout_margin="4dp" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="5dp">
+
+        <Button
+            android:id="@+id/historyButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Show history"
+            android:layout_margin="5dp"
+            android:textSize="20sp"/>
+
+        <Button
+            android:id="@+id/clearHistoryButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Clear history"
+            android:layout_margin="5dp"
+            android:textSize="20sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <TextView
+            android:id="@+id/historyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="History will appear here"
+            android:padding="12dp"
+            android:textSize="15sp" />
+
+    </ScrollView>
+
+package com.yoru.p01linearlayout;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.util.ArrayList;
+
+public class MainActivity extends AppCompatActivity {
+
+    ArrayList<String> history = new ArrayList<>();
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        WindowCompat.enableEdgeToEdge(getWindow());
+        setContentView(R.layout.activity_main);
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        EditText n1 = findViewById(R.id.number1);
+        EditText n2 = findViewById(R.id.number2);
+
+        Button addButton = findViewById(R.id.addButton);
+        Button subButton = findViewById(R.id.subButton);
+        Button mulButton = findViewById(R.id.mulButton);
+        Button divButton = findViewById(R.id.divButton);
+        Button historyButton = findViewById(R.id.historyButton);
+        Button clearHistoryButton = findViewById(R.id.clearHistoryButton);
+
+        TextView result = findViewById(R.id.result);
+        TextView historyText = findViewById(R.id.historyText);
+
+        addButton.setOnClickListener(view -> {
+            double a = Double.parseDouble(n1.getText().toString());
+            double b = Double.parseDouble(n2.getText().toString());
+            double r = a + b;
+
+            result.setText(Double.toString(r));
+            history.add(a + " + " + b + " = " + r);
+        });
+
+        subButton.setOnClickListener(view -> {
+            double a = Double.parseDouble(n1.getText().toString());
+            double b = Double.parseDouble(n2.getText().toString());
+            double r = a - b;
+
+            result.setText(Double.toString(r));
+            history.add(a + " - " + b + " = " + r);
+        });
+
+        mulButton.setOnClickListener(view -> {
+            double a = Double.parseDouble(n1.getText().toString());
+            double b = Double.parseDouble(n2.getText().toString());
+            double r = a * b;
+
+            result.setText(Double.toString(r));
+            history.add(a + " * " + b + " = " + r);
+        });
+
+        divButton.setOnClickListener(view -> {
+            double a = Double.parseDouble(n1.getText().toString());
+            double b = Double.parseDouble(n2.getText().toString());
+
+            if (b == 0) {
+                result.setText("Nope");
+            } else {
+                double r = a / b;
+
+                result.setText(Double.toString(r));
+                history.add(a + " / " + b + " = " + r);
+            }
+        });
+
+        historyButton.setOnClickListener(view -> {
+            String text = "";
+
+            for (int i = 0; i < history.size(); i++) {
+                text = text + history.get(i) + "\n";
+            }
+
+            historyText.setText(text);
+        });
+
+        clearHistoryButton.setOnClickListener(view -> {
+            history.clear();
+            historyText.setText("");
+        });
+    }
+}
+
+</LinearLayout>
