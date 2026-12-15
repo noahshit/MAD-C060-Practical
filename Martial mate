@@ -1,0 +1,55 @@
+package com.example.martial;
+
+import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        ListView LV =findViewById(R.id.listviewkicks);
+
+        String[] KM={
+                "Charyeot (차렷)",
+                "Joonbi (준비)",
+                "Ap Chagi (앞차기)",
+                "Yeop Chagi (옆차기)",
+                "Dollyo Chagi (돌려차기)",
+                "Dwit Chagi (뒤차기)"
+        };
+
+        String[] kickdetails={
+                "English: Attention\nUse: Stand straight with feet together before bowing.",
+                "English: Ready\nUse: Ready stance taken before starting forms or sparring.",
+                "English: Front Kick\nUse: Fast straight kick to push an opponent back.",
+                "English: Side Kick\nUse: Powerful heel thrust to stop an advancing fighter.",
+                "English: Roundhouse Kick\nUse: Fast circular kick to score points on body or head.",
+                "English: Back Kick\nUse: Spinning defensive counter-kick when rushed."
+        };
+
+       ArrayAdapter<String> adapter =new ArrayAdapter<>(
+               this ,
+               android.R.layout.simple_list_item_1,
+               KM
+       );
+
+        LV.setAdapter(adapter);
+
+        LV.setOnItemClickListener((parent, view , position,id) ->{
+            new AlertDialog.Builder(this)
+                    .setTitle(KM[position])
+                    .setMessage(kickdetails[position])
+                    .setPositiveButton("Got It", null)
+                    .show();
+        });
+
+    }
+
+}
