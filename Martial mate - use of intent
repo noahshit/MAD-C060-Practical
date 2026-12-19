@@ -1,0 +1,121 @@
+java - part for kicks information in more detailed manner :--
+
+package com.example.martialmate;
+import android.os.Bundle;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+
+
+public class kickdetailActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_kickdetail);
+
+        TextView titleView = findViewById(R.id.detailTitle);
+        TextView descView = findViewById(R.id.detailDescription);
+
+        String name = getIntent().getStringExtra("KICK_NAME");
+        String info = getIntent().getStringExtra("KICK_INFO");
+
+        titleView.setText(name);
+        descView.setText(info);
+
+    }
+}
+
+xml prt :-
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".kickdetailActivity">
+
+    <TextView
+        android:id="@+id/detailTitle"
+        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:id="@+id/detailDescription"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:textSize="18sp" />
+
+
+</LinearLayout>
+
+Main java file edits :- 
+package com.example.martialmate;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        ListView LV =findViewById(R.id.listviewkicks);
+
+        String[] KM={
+                "Charyeot (차렷)",
+                "Joonbi (준비)",
+                "Ap Chagi (앞차기)",
+                "Yeop Chagi (옆차기)",
+                "Dollyo Chagi (돌려차기)",
+                "Dwit Chagi (뒤차기)"
+        };
+
+        String[] kickdetails={
+                "English: Attention\nUse: Stand straight with feet together before bowing.",
+                "English: Ready\nUse: Ready stance taken before starting forms or sparring.",
+                "English: Front Kick\nUse: Fast straight kick to push an opponent back.",
+                "English: Side Kick\nUse: Powerful heel thrust to stop an advancing fighter.",
+                "English: Roundhouse Kick\nUse: Fast circular kick to score points on body or head.",
+                "English: Back Kick\nUse: Spinning defensive counter-kick when rushed."
+        };
+
+        ArrayAdapter<String> adapter =new ArrayAdapter<>(
+                this ,
+                android.R.layout.simple_list_item_1,
+                KM
+        );
+
+        LV.setAdapter(adapter);
+
+        LV.setOnItemClickListener((parent, view , position,id) ->{
+            new AlertDialog.Builder(this)
+                    .setTitle(KM[position])
+                    .setMessage(kickdetails[position])
+                    .setPositiveButton("Got It", null)
+                    .show();
+        });
+    # added this thing 
+        LV.setOnItemClickListener((parent , view, position,id)->{
+            Intent intent = new Intent(MainActivity.this, kickdetailActivity.class);
+            intent.putExtra("KICK_NAME",KM[position]);
+            intent.putExtra("KICK_INFO",kickdetails[position]);
+            startActivity(intent);
+        });
+
+    }
+
+}
+
