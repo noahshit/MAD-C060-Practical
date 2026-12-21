@@ -1,0 +1,144 @@
+package com.example.martialmate;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.PopupMenu;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+
+
+public class homeActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_home);
+
+        Button Menu = findViewById(R.id.menu);
+        Button kicks = findViewById(R.id.kicks);
+        Button Rules = findViewById(R.id.rules);
+        Button Belts =  findViewById(R.id.Belts);
+        Button Logs = findViewById(R.id.Logs);
+
+        kicks.setOnClickListener(v ->{
+            startActivity(new Intent(homeActivity.this,MainActivity.class));
+        });
+
+        Rules.setOnClickListener(v->{
+            Toast.makeText(this ,"opening Sparring Rules....",Toast.LENGTH_SHORT).show();
+        });
+
+        Belts.setOnClickListener(v->{
+            Toast.makeText(this,"Opening Belt gradation....",Toast.LENGTH_SHORT).show();
+        });
+
+        Logs.setOnClickListener(v->{
+            Toast.makeText(this,"Opening Training & meals...",Toast.LENGTH_SHORT).show();
+        });
+
+        Menu.setOnClickListener(v->{
+            PopupMenu menu = new PopupMenu (homeActivity.this , Menu);
+            menu.getMenu().add("Kicks & Terms");
+            menu.getMenu().add("sparring & Rules");
+            menu.getMenu().add("Belt Gradation");
+            menu.getMenu().add("Training & Meal Logs");
+            menu.getMenu().add("Logout");
+
+
+        });
+
+        Menu.setOnCMouseItemClickListener(item ->{
+           String choice = item.getTitle().toString();
+
+            if (choice.equals("Kicks & Terms")) {
+                startActivity(new Intent(HomeActivity.this, MainActivity.class));
+            } else if (choice.equals("Sparring Rules")) {
+                Toast.makeText(this, "Sparring Rules selected", Toast.LENGTH_SHORT).show();
+            } else if (choice.equals("Belt Gradation")) {
+                Toast.makeText(this, "Belt Gradation selected", Toast.LENGTH_SHORT).show();
+            } else if (choice.equals("Training & Meal Logs")) {
+                Toast.makeText(this, "Training & Meal Logs selected", Toast.LENGTH_SHORT).show();
+            } else if (choice.equals("Logout")) {
+                Toast.makeText(this, "Logged out!", Toast.LENGTH_SHORT).show();
+                // startActivity(new Intent(HomeActivity.this, LoginActivity.class));
+                // finish();
+            }
+            return true;
+        });
+        <?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!--menu of three -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/menu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="☰"
+            android:textSize="20sp"/>
+
+        <TextView
+            android:layout_width="159dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="Martial Mate"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#7B1FA2"/>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/Welcome"
+        android:layout_width="283dp"
+        android:layout_height="71dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="24dp"
+        android:paddingStart="20dp"
+        android:paddingTop="5dp"
+        android:text="Hi ! Good to see you ! \nReady to train taekwondo?"
+        android:textSize="20sp"
+        android:textColor="#A020F0"/>
+
+    <Button
+        android:id="@+id/kicks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="1.Kicks Detail" />
+
+    <Button
+        android:id="@+id/rules"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="2. Sparring Rules &amp; Etiquette"
+        android:layout_marginBottom="12dp"/>
+
+    <Button
+        android:id="@+id/Belts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="3. Belt Gradation &amp; Time Span"
+        android:layout_marginBottom="12dp"/>
+
+    <Button
+        android:id="@+id/Logs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="4. Training &amp; Meal Logs"/>
+
+</LinearLayout>
+
+\    }
+}
