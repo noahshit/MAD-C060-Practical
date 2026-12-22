@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MartialMate">
+        <activity
+            android:name=".homeActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".kickdetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+    </application>
+
+</manifest>
+
+package com.example.martialmate;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.PopupMenu;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+
+
+public class homeActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_home);
+
+
+        Button Menu = findViewById(R.id.menu);
+        Button kicks = findViewById(R.id.kicks);
+        Button Rules = findViewById(R.id.rules);
+        Button Belts =  findViewById(R.id.Belts);
+        Button Logs = findViewById(R.id.Logs);
+
+        kicks.setOnClickListener(v ->{
+            startActivity(new Intent(homeActivity.this,MainActivity.class));
+        });
+
+        Rules.setOnClickListener(v->{
+            Toast.makeText(this ,"opening Sparring Rules....",Toast.LENGTH_SHORT).show();
+        });
+
+        Belts.setOnClickListener(v->{
+            Toast.makeText(this,"Opening Belt gradation....",Toast.LENGTH_SHORT).show();
+        });
+
+        Logs.setOnClickListener(v->{
+            Toast.makeText(this,"Opening Training & meals...",Toast.LENGTH_SHORT).show();
+        });
+
+        Menu.setOnClickListener(v->{
+            PopupMenu menu = new PopupMenu (homeActivity.this , Menu);
+            menu.getMenu().add("Kicks & Terms");
+            menu.getMenu().add("sparring & Rules");
+            menu.getMenu().add("Belt Gradation");
+            menu.getMenu().add("Training & Meal Logs");
+            menu.getMenu().add("Logout");
+
+
+
+
+        menu.setOnMenuItemClickListener(item -> {
+                    String choice = item.getTitle().toString();
+
+                    if (choice.equals("Kicks & Terms")) {
+                        startActivity(new Intent(homeActivity.this, MainActivity.class));
+                    } else if (choice.equals("Sparring Rules")) {
+                        Toast.makeText(this, "Sparring Rules selected", Toast.LENGTH_SHORT).show();
+                    } else if (choice.equals("Belt Gradation")) {
+                        Toast.makeText(this, "Belt Gradation selected", Toast.LENGTH_SHORT).show();
+                    } else if (choice.equals("Training & Meal Logs")) {
+                        Toast.makeText(this, "Training & Meal Logs selected", Toast.LENGTH_SHORT).show();
+                    } else if (choice.equals("Logout")) {
+                        Toast.makeText(this, "Logged out!", Toast.LENGTH_SHORT).show();
+                        // startActivity(new Intent(HomeActivity.this, LoginActivity.class));
+                        // finish();
+                    }
+                    return true;
+                });
+            menu.show();
+        });
+    }
+}
